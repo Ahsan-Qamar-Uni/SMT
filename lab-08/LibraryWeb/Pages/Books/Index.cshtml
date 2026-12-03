@@ -1,0 +1,62 @@
+@page
+@model LibraryWeb.Pages.Books.IndexModel
+@{
+ViewData["Title"] = "Book Catalog";
+}
+
+<h1>Book Catalog</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add New Book</a>
+</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Title, author, or ISBN" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+        <a asp-page="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+@if (TempData["Message"] != null)
+{
+<div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (Model.Books.Count == 0)
+{
+<p class="text-muted">No books found.</p>
+}
+else
+{
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>ISBN</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var book in Model.Books)
+    {
+    <tr>
+        <td>@book.Id</td>
+        <td>@book.Isbn</td>
+        <td>@book.Title</td>
+        <td>@book.Author</td>
+        <td>@book.Status</td>
+        <td>
+            <a asp-page="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-warning">Edit</a>
+            <a asp-page="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+    </tr>
+    }
+    </tbody>
+</table>
+}

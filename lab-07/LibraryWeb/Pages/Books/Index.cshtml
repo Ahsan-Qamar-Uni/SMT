@@ -1,0 +1,45 @@
+@page
+@model LibraryWeb.Pages.Books.IndexModel
+@{
+ViewData["Title"] = "Book Catalog";
+}
+
+<h1>Book Catalog</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add New Book</a>
+</p>
+
+@if (TempData["Message"] != null)
+{
+<div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>ISBN</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var book in Model.Books)
+    {
+    <tr>
+        <td>@book.Id</td>
+        <td>@book.Isbn</td>
+        <td>@book.Title</td>
+        <td>@book.Author</td>
+        <td>@book.Status</td>
+        <td>
+            <a asp-page="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-warning">Edit</a>
+            <a asp-page="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+    </tr>
+    }
+    </tbody>
+</table>
